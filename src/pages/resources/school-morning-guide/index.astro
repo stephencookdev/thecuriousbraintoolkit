@@ -1,21 +1,27 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PrintableSignup from '../../../components/PrintableSignup.astro';
 import Icon from '../../../components/Icon.astro';
 ---
 <BaseLayout title="When your child doesn’t want to go to school" description="A free two-page guide for parents and carers, with words to try and ways to explore what makes school feel hard." wide>
   <section class="page-intro"><div class="container guide-grid">
     <div>
-      <p class="eyebrow">A free guide for parents and carers</p>
+      <p class="eyebrow">A free newsletter welcome gift for parents and carers</p>
       <h1>When your child doesn’t want to go to school</h1>
       <p>It’s nearly time to leave and your child says, “I don’t want to go.” You want to help, but you’re not sure what to say.</p>
       <p>This free two-page guide gives you words to try in the moment and gentle ways to find out what’s making school feel hard when there’s more time to talk. There’s a starting point even if your child says, “I don’t know.”</p>
-      <a class="button button-primary" href="/downloads/school-morning-guide.pdf" download>Download the free guide <Icon name="document" /></a>
-      <p class="guide-note">Two-page PDF. Created by Dr Sarah Cook, Clinical Psychologist.<br />No sign-up needed.</p>
+      <PrintableSignup title="When your child doesn’t want to go to school" />
+      <p class="guide-note">Two-page PDF. Created by Dr Sarah Cook, Clinical Psychologist.<br />Confirm your newsletter subscription to download the guide.</p>
       <a class="text-link" href="/resources/">Explore more resources <Icon name="arrow" /></a>
     </div>
-    <div class="guide-preview" aria-label="Both pages of the free guide"><img class="guide-back" src="/images/free-resources/school-morning-guide-page-2.png" alt="Second page of the guide" /><img class="guide-front" src="/images/free-resources/school-morning-guide-cover.webp" alt="First page of the guide" /></div>
+    <img class="guide-preview" src="/images/free-resources/school-morning-guide-preview.webp" alt="Overlapping pages of the school morning guide" width="740" height="716" />
   </div></section>
 </BaseLayout>
 <style>
- .guide-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; } .guide-note { margin-top:14px; font-size:.9rem; } .guide-preview { position:relative; min-height:440px; } .guide-preview img { position:absolute; width:59%; height:auto; box-shadow:0 8px 25px #162c3c25; } .guide-back { top:0; right:2%; transform:rotate(6deg); } .guide-front { top:45px; left:4%; transform:rotate(-4deg); } @media(max-width:700px) { .guide-grid { grid-template-columns:1fr; gap:28px; } .guide-preview { min-height:380px; max-width:440px; width:100%; margin:auto; } }
+ .guide-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; } .guide-note { margin-top:14px; font-size:.9rem; }
+ .guide-preview { width: 100%; height: auto; margin-inline: auto; }
+ @media (max-width: 700px) {
+   .guide-grid { grid-template-columns: 1fr; gap: 28px; }
+   .guide-preview { max-width: 440px; }
+ }
 </style>

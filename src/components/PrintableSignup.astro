@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+const id = 'school-guide-signup';
+---
+<button type="button" class="button button-primary printable-trigger" aria-haspopup="dialog"
+  aria-controls={id} aria-label={`Get free PDF by email: ${title}`}>
+  Get free PDF by email <Icon name="document" />
+</button>
+<noscript>Please enable JavaScript to request a printable.</noscript>
+<dialog id={id} aria-labelledby={id + '-heading'}>
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow"><span class="accent-dash"></span>Free printable</p>
+  <h2 id={id + '-heading'}>{title}</h2>
+  <form method="post" action="https://app.kit.com/forms/10401491/subscriptions">
+    <p>Join our newsletter for practical ideas, new resources and occasional offers. Confirm your email to download the guide.</p>
+    <label>Email address
+      <input name="email_address" type="email" autocomplete="email" required autofocus />
+    </label>
+    <label class="consent">
+      <input type="checkbox" name="newsletter_consent" value="yes" required />
+      Yes, I’d like to receive email newsletters from The Curious Brain Toolkit.
+    </label>
+    <p class="signup-error" role="alert"></p>
+    <button class="button button-primary" type="submit">Sign up &amp; email me the link</button>
+    <small>Unsubscribe at any time. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></small>
+  </form>
+</dialog>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.printable-trigger')) {
+    const dialog = document.getElementById(button.getAttribute('aria-controls')!) as HTMLDialogElement;
+    button.addEventListener('click', () => dialog.showModal());
+    if (location.hash === '#signup') {
+      // Consume the banner link once so refreshing keeps the guide visible.
+      history.replaceState(history.state, '', location.pathname + location.search);
+      button.focus({ preventScroll: true });
+      dialog.showModal();
+    }
+    const form = dialog.querySelector<HTMLFormElement>('form[method="post"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const error = form.querySelector<HTMLElement>('[role="alert"]')!;
+    let pending: AbortController | undefined;
+
+    dialog.addEventListener('close', () => {
+      pending?.abort();
+      form.reset();
+      error.textContent = '';
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const controller = new AbortController();
+      pending = controller;
+      submit.disabled = true;
+      submit.textContent = 'Signing up…';
+      error.textContent = '';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        // Kit also returns HTTP 200 for invalid submissions.
+        const result = await response.json();
+        if (response.ok && result.status === 'success') {
+          window.location.assign('/resources/school-morning-guide/check-your-inbox/');
+        } else {
+          error.textContent = 'We couldn’t complete your signup. Please check your email address and try again.';
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          error.textContent = 'We couldn’t reach Kit. Please check your connection and try again.';
+        }
+      } finally {
+        pending = undefined;
+        submit.disabled = false;
+        submit.textContent = 'Sign up & email me the link';
+      }
+    });
+  }
+</script>
+
+<style>
+  button { cursor: pointer; }
+  dialog { width: min(30rem, 94vw); border: 0; border-radius: 20px; padding: clamp(22px, 5vw, 36px); color: var(--navy); background: var(--cream); font: 1rem/1.5 system-ui, sans-serif; }
+  dialog::backdrop { background: rgb(14 40 65 / 62%); }
+  .close { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border: none; background: transparent; color: inherit; font-size: 1.8rem; }
+  dialog h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+  dialog .eyebrow { margin: 0 0 14px; }
+  label { display: block; font-weight: 650; }
+  input[type=email] { display: block; margin: 6px 0 16px; padding: 12px; width: 100%; border: 1px solid var(--muted); border-radius: 7px; font: inherit; color: inherit; }
+  .consent { display: flex; gap: 10px; margin-bottom: 20px; font-size: .94rem; font-weight: 400; cursor: pointer; }
+  input[type=checkbox] { flex: none; margin: 2px 0; width: 19px; height: 19px; accent-color: var(--teal-ink); }
+  .signup-error:empty { margin: 0; }
+  .signup-error { color: #902827; }
+  button:disabled { opacity: .7; cursor: wait; }
+  dialog .button { width: 100%; }
+  small { display: block; text-align: center; margin-top: 14px; }
+</style>

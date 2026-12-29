@@ -1,8 +1,14 @@
 ---
+import { site } from '../../data/site';
 import PolicyLayout from '../../layouts/PolicyLayout.astro';
 ---
-<PolicyLayout title="Privacy Policy" description="How The Curious Brain Toolkit website handles information when you visit its pages or follow an external link.">
-  <p>This website provides information about printable resources and offers free PDF downloads. Purchases take place on Etsy.</p>
+<PolicyLayout title="Privacy Policy" description="How The Curious Brain Toolkit website handles information when you visit or sign up for the newsletter.">
+  <p>This website provides information about printable resources and offers three free printables without signup. Purchases take place on Etsy.</p>
+
+  <h2>Newsletter and school morning guide</h2>
+  <p>The school morning guide is a newsletter welcome gift. When you sign up, we send your email address and consent choice to Kit, our email provider. Kit sends a confirmation email. Follow the link to confirm your subscription and download the guide.</p>
+  <p>With your consent, The Curious Brain Toolkit will email you practical ideas, new resources and occasional offers. Kit manages our subscriber list and records your subscription status. See <a href="https://kit.com/privacy">Kit’s privacy policy</a> for details of how it handles personal information.</p>
+  <p>We use your address for newsletters while you’re subscribed. Withdraw consent at any time using the unsubscribe link in any newsletter. We may keep a record of your opt-out so we can respect your choice. To request access, corrections or deletion, email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
 
   <h2>Information when you visit</h2>
   <p>When you visit a page, your browser sends a request to the service hosting this website. The hosting service may process technical information such as your IP address, browser details and the page requested to deliver and protect the site. The information collected, how long it is kept and who can access it depend on the hosting service and its configuration.</p>
@@ -15,5 +21,5 @@ import PolicyLayout from '../../layouts/PolicyLayout.astro';
   <p>This website is intended to help adults find resources to use with children. It does not ask children to submit personal information. Please do not send sensitive information about a child through a third-party service unless you have considered that service’s privacy terms and have an appropriate basis to do so.</p>
 
   <h2>Questions or changes</h2>
-  <p>For a privacy question, contact the seller through the <a href="https://www.etsy.com/uk/shop/CuriousBrainToolkit">Curious Brain Etsy shop</a>. Hosting and log settings affect the technical information described above.</p>
+  <p>For privacy questions, email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Hosting and log settings affect the technical information described above.</p>
 </PolicyLayout>

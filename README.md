@@ -51,6 +51,19 @@ artwork lives in `public/images/` and is included in deployments. See
 [asset sources](docs/asset-sources.md) for provenance. Generated mockups are references,
 not product covers.
 
+## School morning guide
+
+Only the school morning guide requires newsletter signup. Its consent dialog
+in `src/components/PrintableSignup.astro` posts to [Kit form 10401491](https://app.kit.com/forms/designers/10401491/edit).
+This is a public form ID. No API key is required. Keep the PDF source in
+`assets/free-resources/` outside the published site. Replace it in Kit under
+Settings → Confirmation email → Download when updating the guide. Keep
+confirmation enabled and auto-confirm off. Recipients can share the file link.
+
+Before launch, verify the sender and test delivery with a new email address.
+Check that the old school guide URL returns 404 and that all three other
+PDFs in `public/downloads/` remain directly accessible.
+
 ## Deployment
 
 Connect this repository to Netlify. The committed configuration builds with

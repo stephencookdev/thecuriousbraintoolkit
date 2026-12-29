@@ -52,8 +52,26 @@ const comparisonIds = ['thoughts', 'feelings'];
     })}
     <section class="catalogue-section" id="free-resources" aria-labelledby="free-resources-heading">
       <div class="catalogue-heading">
-        <div><h2 id="free-resources-heading">Free resources</h2><p>Try a free printable to start a conversation with your child or class.</p></div>
+        <h2 id="free-resources-heading">Free resources</h2>
       </div>
+      <article class="newsletter-banner" aria-labelledby="newsletter-title">
+        <div>
+          <p class="eyebrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="2" />
+              <path d="m3 6 9 6 9-6" />
+            </svg>
+            Newsletter welcome gift
+          </p>
+          <h3 id="newsletter-title">Join the newsletter for a free school guide</h3>
+          <p class="newsletter-copy">Get practical ideas, new resources and occasional offers from Dr Sarah Cook. Confirm your email to download a two-page guide for tricky school mornings.</p>
+          <a class="button button-primary" href="/resources/school-morning-guide/#signup">Sign up &amp; get the free guide <Icon name="arrow" /></a>
+        </div>
+        <a class="newsletter-preview" href="/resources/school-morning-guide/" aria-label="Read about the school morning guide">
+          <img src="/images/free-resources/school-morning-guide-preview.webp" alt="" width="740" height="716" loading="lazy" />
+        </a>
+      </article>
+      <p class="printables-intro">Try a free printable to start a conversation with your child or class.</p>
       <div class="info-grid">
         {freeResources.map(({ slug, title, description, width, height }) => (
           <article class="resource-card free-resource-card">
@@ -71,14 +89,13 @@ const comparisonIds = ['thoughts', 'feelings'];
           </article>
         ))}
       </div>
-      <p class="intro-support">For parents and carers: <a class="text-link" href="/resources/school-morning-guide/">When Your Child Doesn’t Want to Go to School <Icon name="arrow" /></a></p>
     </section>
     <section class="catalogue-help" aria-labelledby="catalogue-help-heading">
       <div><p class="eyebrow">A few practical details</p><h2 id="catalogue-help-heading">Before you choose</h2><p>Start with what feels relevant to the child, rather than working through everything at once.</p><a class="text-link" href="/our-approach/">Our approach <Icon name="arrow" /></a></div>
       <div class="faq-list">
         <details><summary>How do I purchase a resource?</summary><p>Choose a resource to open its Etsy listing. Check the contents, format and use permissions there before purchasing. Payments and downloads for paid resources are handled by Etsy.</p></details>
         <details><summary>Can I use the resources in a school or team?</summary><p>Ask the seller to confirm the permissions for your setting before buying. <a href="/contact/#school-enquiries">Find out what to include in a school enquiry.</a></p></details>
-        <details><summary>Are there free downloads?</summary><p>Yes. You can download the printable PDFs directly from <a href="#free-resources">Free resources</a>.</p></details>
+        <details><summary>Are there free downloads?</summary><p>Yes. Download the three <a href="#free-resources">free printables</a> without signing up. The separate school morning guide is a welcome gift when you confirm your newsletter subscription.</p></details>
       </div>
     </section>
   </div>
@@ -122,6 +139,30 @@ const comparisonIds = ['thoughts', 'feelings'];
   .free-printables-callout h2 { font-size: clamp(1.42rem, 2.7vw, 1.85rem); margin-bottom: 6px; }
   .free-printables-callout p { margin: 0; color: var(--muted); }
   .free-printables-callout .button svg { transform: rotate(90deg); }
+  #free-resources-heading { margin: 0; }
+  .newsletter-banner {
+    display: grid;
+    grid-template-columns: 1fr 30%;
+    align-items: center;
+    gap: 32px;
+    padding: 26px clamp(24px, 3.5vw, 44px);
+    background: var(--blue);
+    border-radius: 10px;
+  }
+  .newsletter-banner .eyebrow { margin-bottom: 14px; letter-spacing: .08em; }
+  .newsletter-banner h3 { font-size: clamp(1.8rem, 2.85vw, 2.3rem); margin-bottom: 12px; }
+  .newsletter-copy, .printables-intro { color: var(--muted); }
+  .newsletter-copy { max-width: 71ch; margin-bottom: 26px; }
+  .newsletter-banner .button { font-size: 1.08rem; padding: 1rem 1.65rem; }
+  .newsletter-preview { width: min(118%, 370px); justify-self: center; margin-block: -30px; }
+  .newsletter-preview img { width: 100%; height: auto; }
+  .printables-intro { margin: 22px 0; font-size: 1rem; }
+  @media (max-width: 740px) {
+    .newsletter-banner { grid-template-columns: 1fr; padding: 26px 22px; gap: 24px; }
+    .newsletter-preview { width: min(100%, 245px); margin-block: -12px -20px; }
+    .newsletter-banner .button { font-size: 1rem; padding-inline: 14px; }
+    .newsletter-copy { margin-bottom: 18px; }
+  }
   .free-resource-preview {
     container-type: size;
     display: grid;
