@@ -5,7 +5,7 @@ import ResourceCard from '../components/ResourceCard.astro';
 import Icon from '../components/Icon.astro';
 import HeroArtwork from '../components/HeroArtwork.astro';
 import { categories, resources } from '../data/resources';
-import { freeResources } from '../data/free-resources';
+import { freeResources, previewImage } from '../data/free-resources';
 import { framework, site } from '../data/site';
 const bundle = resources.find((resource) => resource.id === 'thoughts-feelings-bundle')!;
 const featured = ['safety-alarm', 'worry-time', 'worry-and-avoidance'].map((id) => resources.find((resource) => resource.id === id)!);
@@ -45,7 +45,7 @@ const supportCardsDownload = `/downloads/${supportCards.slug}.pdf`;
   <section class="approach-section" aria-labelledby="approach-heading"><div class="container approach-banner">
     <div class="framework-banner"><h2 id="approach-heading">A simple framework for big conversations</h2><ol class="framework-grid">{framework.map((step, i) => <li><a href="/our-approach/" aria-label={`${step.name}: ${step.description}`}><Icon name={frameworkIcons[i]} /><span>{step.name}</span></a>{i < framework.length - 1 && <Icon name="arrow" class="framework-arrow" />}</li>)}</ol></div>
     <article class="support-banner">
-      <div class="support-art"><img src={`/images/free-resources/${supportCards.slug}-preview.webp`} alt="" width={supportCards.width} height={supportCards.height} loading="lazy" /></div>
+      <div class="support-art"><img {...previewImage(supportCards)} sizes="auto, 130px" alt="" loading="lazy" /></div>
       <div>
         <p class="eyebrow">Free printable</p>
         <h3>{supportCards.title}</h3>

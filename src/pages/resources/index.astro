@@ -7,7 +7,7 @@ import ResourceMeta from '../../components/ResourceMeta.astro';
 import ProblemSolvingPrompt from '../../components/ProblemSolvingPrompt.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, resources } from '../../data/resources';
-import { freeResources } from '../../data/free-resources';
+import { freeResources, previewImage } from '../../data/free-resources';
 const topicNames = ['Thoughts & feelings', 'Worry & anxiety', 'Everyday problem solving'];
 const comparisonIds = ['thoughts', 'feelings'];
 ---
@@ -58,7 +58,7 @@ const comparisonIds = ['thoughts', 'feelings'];
         {freeResources.map(({ slug, title, description, width, height }) => (
           <article class="resource-card free-resource-card">
             <div class="free-resource-preview">
-              <img src={`/images/free-resources/${slug}-preview.webp`} alt="" width={width} height={height} loading="lazy" />
+              <img {...previewImage({ slug, width, height })} sizes={width > height ? "auto, 346px" : "auto, 219px"} style={`--ratio: ${width / height}`} alt="" loading="lazy" />
             </div>
             <div class="resource-card-body">
               <ResourceMeta free />
@@ -123,11 +123,13 @@ const comparisonIds = ['thoughts', 'feelings'];
   .free-printables-callout p { margin: 0; color: var(--muted); }
   .free-printables-callout .button svg { transform: rotate(90deg); }
   .free-resource-preview {
+    container-type: size;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     height: clamp(275px, 28vw, 345px);
     padding: 18px;
     background: var(--cream);
   }
-  .free-resource-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .free-resource-preview img { width: min(100%, calc(100cqh * var(--ratio))); height: auto; }
 </style>
