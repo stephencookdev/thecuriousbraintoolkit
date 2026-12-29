@@ -29,6 +29,7 @@ export interface Resource {
   title: string;
   category: CategoryId;
   description: string;
+  catalogue?: { title: string; description: string };
   free: boolean;
   image?: string;
   imageAlt?: string;
@@ -48,16 +49,20 @@ export const resources: Resource[] = [
     "title": "Understanding Thoughts & Feelings",
     "contents": "2 learn pages · 6 explore activities · 2 adult guides",
     "category": "emotional-literacy",
-    "description": "Two connected toolkits to help children explore how thoughts and feelings fit together.",
+    "description": "“Nobody wanted to sit with me today.” You want to help, but it’s hard to know what to say without jumping in to reassure them. These two printable toolkits give you pictures and activities to talk through together: what happened, what your child thought it meant, and how they felt. You can start wherever they find it easiest.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4551163236/printable-child-psychology-toolkit",
     "tesUrl": null,
     "downloadUrl": null,
     "image": "/images/products/thoughts-feelings-bundle-v2.webp",
-    "imageAlt": "Understanding Thoughts & Feelings: reconstructed preview of toolkit pages and activities."
+    "imageAlt": "Understanding Thoughts & Feelings: cover and a selection of toolkit pages and activities."
   },
   {
     "id": "thoughts",
+    "catalogue": {
+      "title": "Understanding Thoughts Toolkit",
+      "description": "“They didn’t ask me to join in. They must not like me.” When your child tells you what they think happened, it’s tempting to jump in with “I’m sure that’s not what they meant.” Use the pictures and activities to explore what happened and what your child made of it, without telling them what to think."
+    },
     "title": "Understanding Thoughts",
     "category": "emotional-literacy",
     "description": "Help children notice and explore their thoughts through curious conversations and practical activities.",
@@ -65,11 +70,15 @@ export const resources: Resource[] = [
     "etsyUrl": "https://www.etsy.com/uk/listing/4551552256/understanding-thoughts-printable",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/thoughts-v2.webp",
-    "imageAlt": "Understanding Thoughts: reconstructed preview of toolkit pages and activities."
+    "image": "/images/products/thoughts-fan.webp",
+    "imageAlt": "Understanding Thoughts: cover and a selection of toolkit pages and activities."
   },
   {
     "id": "feelings",
+    "catalogue": {
+      "title": "Understanding Feelings Toolkit",
+      "description": "Your child is clearly upset, but when you ask how they feel, they say, “I don’t know.” The pictures and activities give you something to look at together, so your child can begin to put words to how they feel without having to explain it all at once."
+    },
     "title": "Understanding Feelings",
     "category": "emotional-literacy",
     "description": "Build a shared language for noticing, understanding and talking about feelings.",
@@ -77,71 +86,80 @@ export const resources: Resource[] = [
     "etsyUrl": "https://www.etsy.com/uk/listing/4551572243/understanding-feelings-printable",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/feelings-v2.webp",
-    "imageAlt": "Understanding Feelings: reconstructed preview of toolkit pages and activities."
+    "image": "/images/products/feelings-fan.webp",
+    "imageAlt": "Understanding Feelings: cover and a selection of toolkit pages and activities."
   },
   {
     "id": "body-clues",
     "title": "Understanding Body Clues",
     "category": "emotional-literacy",
-    "description": "Help children notice body sensations and explore how those clues can change across feelings and situations.",
+    "description": "If your child can notice a tight tummy or tense shoulders more easily than name a feeling, start there. Explore what they notice and what it might mean for them.",
     "free": false,
     "etsyUrl": "https://curiousbraintoolkit.etsy.com/listing/4551573721",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/body-clues-pages.webp",
-    "imageWidth": 1000,
-    "imageHeight": 710,
+    "image": "/images/products/body-clues-fan.webp",
+    "imageWidth": 1200,
+    "imageHeight": 780,
     "imageAlt": "Understanding Body Clues toolkit cover, adult guide and sample worksheets."
   },
   {
     "id": "safety-alarm",
     "title": "Understanding My Safety Alarm",
     "category": "worry-anxiety",
-    "description": "Explore the brain’s Safety Alarm, what happens when it switches on and what support might help.",
+    "description": "When a child suddenly freezes, gets upset or wants to leave, explore what their body might be telling them and what an adult could do to help them feel safer.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4563863872/child-anxiety-toolkit-o-understanding-my",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/safety-alarm-pages.webp",
+    "image": "/images/products/safety-alarm-fan.webp",
     "imageAlt": "Understanding My Safety Alarm: preview of the cover and updated toolkit pages."
   },
   {
     "id": "worry-time",
     "title": "Worry Time",
     "category": "worry-anxiety",
-    "description": "A practical resource to help children explore their worries and set them aside until a planned Worry Time.",
+    "description": "Does one worry lead straight to the next, especially at bedtime? Give your child a way to note a worry for now and agree when you’ll come back to it together.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4596186205/worry-time-for-kids-ages-811-o-anxiety",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/worry-time-pages.webp",
+    "image": "/images/products/worry-time-fan.webp",
     "imageAlt": "Worry Time: preview of the cover and printable worksheets."
   },
   {
     "id": "worry-and-avoidance",
     "title": "Worry and Avoidance – Have a Go",
     "category": "worry-anxiety",
-    "description": "A practical resource to help children take manageable smaller steps when worry makes them want to stay away from something important.",
+    "description": "For when your child wants to join in, but the first step feels too big. Start with a worked example, then use My Smaller Steps to decide what they’d like to try and what support would help — like going in with you rather than on their own.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4599583258/child-anxiety-worksheets-o-worry",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/worry-and-avoidance-pages.webp",
+    "image": "/images/products/have-a-go-fan.webp",
     "imageAlt": "Worry and Avoidance – Have a Go: preview of the cover and printable worksheets."
   },
   {
     "id": "problem-solving",
     "title": "The Problem Solving Toolkit",
     "category": "problem-solving",
-    "description": "Identify an everyday problem, explore possible options and decide what to try.",
+    "description": "When a friendship gets complicated or a plan falls through, help your child work out what the problem is, think of options and choose one to try.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4583081926/problem-solving-toolkit-for-kids-o",
     "tesUrl": null,
     "downloadUrl": null,
-    "image": "/images/products/problem-solving-pages.webp",
-    "imageWidth": 1000,
-    "imageHeight": 550,
+    "image": "/images/products/problem-solving-fan.webp",
+    "imageWidth": 1200,
+    "imageHeight": 780,
     "imageAlt": "The Problem Solving Toolkit cover and sample activities from the Etsy listing."
   }
 ];
+
+export function resourceBackdrop(id: string) {
+  const path = '/images/products/backgrounds/' + id;
+  return {
+    '--backdrop': 'url(' + path + '.webp)',
+    '--left-art': 'url(' + path + '-left.svg)',
+    '--right-art': 'url(' + path + '-right.svg)',
+  };
+}

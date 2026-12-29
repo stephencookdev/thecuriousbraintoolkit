@@ -1,0 +1,5 @@
+---
+import ProductPreview from '../../../components/ProductPreview.astro';
+import { resources } from '../../../data/resources';
+---
+<ProductPreview resource={resources.find((r) => r.id === 'worry-time')!} situation="Another ‘what if?’ comes before you’ve finished answering the first." start="Choose a worry to note together, then agree when you’ll come back to it." />

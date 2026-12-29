@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import type { Resource } from '../data/resources';
+interface Props { resource: Resource; situation: string; start: string; }
+const { resource, situation, start } = Astro.props;
+---
+<BaseLayout title={`Look inside ${resource.title}`} description={resource.description} wide>
+  <section class="page-intro"><div class="container preview-grid">
+    <div><p class="eyebrow">Look inside</p><h1>{resource.title}</h1><p class="page-lead">{situation}</p><p>{resource.description}</p><h2>Where to start</h2><p>{start}</p><p>Printable PDF · Check the Etsy listing for current price and contents.</p><div class="preview-actions"><a class="button button-primary" href={resource.etsyUrl!}>Buy on Etsy <Icon name="external" /></a><a class="text-link" href="/contact/#school-enquiries">School licence enquiries <Icon name="arrow" /></a></div></div>
+    <figure><img src={resource.image} alt={resource.imageAlt} /><figcaption>A selection of pages from the toolkit</figcaption></figure>
+  </div></section>
+</BaseLayout>
+<style>
+ .preview-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; } .preview-grid h2 { font-size:1.5rem; margin-top:24px; } figure { margin:0; } figure img { width:100%; } figcaption { color:var(--muted); font-size:.9rem; margin-top:8px; } .preview-actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px; } @media(max-width:700px) { .preview-grid { grid-template-columns:1fr; gap:30px; } }
+</style>

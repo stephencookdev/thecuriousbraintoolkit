@@ -422,3 +422,30 @@ ul,ol { padding-left: 1.3rem; }
 }
 
 .trust-strip li { text-align: center; }
+
+/* Only the middle 57% of the source contains uninterrupted pastel waves. */
+.resource-image-link, .bundle-art {
+  width: 100%;
+  aspect-ratio: 11 / 5;
+  align-self: center;
+  padding: 0;
+  container-type: inline-size;
+  background-color: #edf4f1;
+  background-image: var(--left-art), var(--right-art), var(--backdrop);
+  background-position: left center, right center, center;
+  background-size: 16% auto, 16% auto, 176% 100%;
+  background-repeat: no-repeat;
+}
+@media (min-width: 681px) {
+  .bundle-art {
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+}
+.resource-image-link img, .bundle-art img {
+  width: 67%;
+  height: auto;
+}
+@container (max-width: 420px) {
+  .resource-image-link img, .bundle-art img { width: 72%; }
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "Built-in imagegen",
+  "reference": "Approved desktop screenshot with Feelings and Body Clues",
+  "shared": "Image 1 is the screenshot reference. Extract and reconstruct ONLY ONE wide horizontal background illustration behind the fanned papers. Full bleed 2.2:1 landscape banner, no papers, no text, no interface, no borders, no sheet shadows. Match the airy flowing overlapping large soft pastel colour fields and sparse rounded hand-drawn accents of the screenshot closely. Continue colour fields across the middle. Keep all recognizable doodles in the outermost 15 percent left and right strips at x=9% and 91%, each about 7% of image width. ",
+  "suffixes": {
+    "feelings": "Faithfully recover the LEFT Feelings backdrop exactly. Lavender top left with purple three rays, mint left with little curved closed eyes and simple smile, peach lower left, butter yellow top right with pink heart and rays, periwinkle right with a little outlined friendly blue cloud and blue strokes.",
+    "body-clues": "Faithfully recover the RIGHT Body Clues backdrop exactly. Very pale misty blue, peach, aqua waves. A fine dusty blue partial contour of a chin, neck, shoulder and arm cropped along extreme LEFT only, peach concentric arcs upper right and lower left, blue curved ripples lower right.",
+    "thoughts": "Adapt left background for Thoughts. Pale sky blue, lilac, mint, butter. Little outlined thought bubble with trailing dots left, tiny lightbulb on right, three violet strokes and two sparkles.",
+    "thoughts-feelings-bundle": "Adapt left background for Thoughts and Feelings together. Pale mint, lavender, blush and apricot waves. A small teal thought bubble with a heart at far left, curved smiling eyes and smile at far right, lavender rays and tiny coral heart.",
+    "safety-alarm": "Adapt right backdrop to Safety Alarm. Soft apricot, honey yellow, mint and pale blue waves. Little outline protective shield with heart on left, small ringing bell on right, three coral echo strokes.",
+    "worry-time": "Adapt left backdrop to Worry Time. Lavender, soft blue, pale pink, buttery waves. Small lilac worry cloud with a looping scribble left, small teal clock with two hands right, tiny golden stars.",
+    "worry-and-avoidance": "Adapt left backdrop to Have a Go. Mint, soft pale turquoise, buttery peach waves. Little ascending three steps to a gold star far right, dashed curving path to tiny flag left, teal encouraging strokes.",
+    "problem-solving": "Adapt left backdrop to Problem Solving. Pale butter, blue and mint, apricot waves. Two small pastel jigsaw pieces on opposite sides, short curved dotted paths and tiny idea rays."
+  }
+}

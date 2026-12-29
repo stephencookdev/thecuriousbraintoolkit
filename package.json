@@ -15,5 +15,8 @@
   "dependencies": {
     "@fontsource/nunito": "^5.3.0",
     "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
   }
 }
