@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { etsyDiscountPercent, type Resource } from '../data/resources';
+interface Props { resource: Resource; label?: string }
+const { resource, label = 'Buy on Etsy' } = Astro.props;
+const price = resource.standardPrice;
+const sale = etsyDiscountPercent > 0;
+const salePence = Math.round(Math.round(price * 100) * (100 - etsyDiscountPercent) / 100);
+---
+{resource.etsyUrl && (
+  <div class="purchase">
+    {sale && (
+      <div class="offer">
+        <strong>£{(salePence / 100).toFixed(2)}</strong>
+        <span>{etsyDiscountPercent}% off</span>
+      </div>
+    )}
+    <div class:list={['standard', { discounted: sale }]}>
+      Standard price: <span>£{price.toFixed(2)}</span>{resource.id === 'thoughts-feelings-bundle' && ' for both toolkits'}
+    </div>
+    <small>Any current offers are shown on Etsy.</small>
+    <a class="button button-primary" href={resource.etsyUrl}>{label} <Icon name="external" /></a>
+  </div>
+)}
+<style>
+  .offer { display: flex; align-items: center; gap: 10px; color: var(--teal-ink); font: 800 1.45rem/1.4 var(--heading); }
+  .offer span { background: #e9f5f3; border-radius: 999px; padding: 3px 9px; font-size: .85rem; }
+  .standard { font-weight: 700; }
+  .discounted { font-size: .94rem; font-weight: 400; color: var(--muted); }
+  .discounted span { text-decoration: line-through; }
+  small { display: block; margin: 2px 0 12px; color: var(--muted); line-height: 1.5; }
+</style>

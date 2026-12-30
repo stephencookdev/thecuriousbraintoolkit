@@ -24,18 +24,23 @@ export const categories = [
 
 export type CategoryId = (typeof categories)[number]['id'];
 
+// Set to zero when the Etsy promotion ends.
+export const etsyDiscountPercent = 25;
+
 export interface Resource {
   id: string;
   title: string;
   category: CategoryId;
   description: string;
-  catalogue?: { title: string; description: string };
+  catalogueTitle?: string;
   free: boolean;
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
-  contents?: string;
+  contents: string;
+  standardPrice: number; // GBP
+  previewUrl?: string;
   etsyUrl: string | null;
   tesUrl: string | null;
   downloadUrl: string | null;
@@ -46,10 +51,11 @@ export interface Resource {
 export const resources: Resource[] = [
   {
     "id": "thoughts-feelings-bundle",
+    "standardPrice": 9.59,
     "title": "Understanding Thoughts & Feelings",
     "contents": "2 learn pages · 6 explore activities · 2 adult guides",
     "category": "emotional-literacy",
-    "description": "“Nobody wanted to sit with me today.” You want to help, but it’s hard to know what to say without jumping in to reassure them. These two printable toolkits give you pictures and activities to talk through together: what happened, what your child thought it meant, and how they felt. You can start wherever they find it easiest.",
+    "description": "Not sure whether to start with what your child was thinking or how they felt? This bundle gives you both toolkits, so you can start wherever your child finds it easiest.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4551163236/printable-child-psychology-toolkit",
     "tesUrl": null,
@@ -59,13 +65,12 @@ export const resources: Resource[] = [
   },
   {
     "id": "thoughts",
-    "catalogue": {
-      "title": "Understanding Thoughts Toolkit",
-      "description": "“They didn’t ask me to join in. They must not like me.” When your child tells you what they think happened, it’s tempting to jump in with “I’m sure that’s not what they meant.” Use the pictures and activities to explore what happened and what your child made of it, without telling them what to think."
-    },
+    "standardPrice": 5.99,
+    "contents": "1 learn page · 3 explore worksheets · 1 adult guide",
+    "catalogueTitle": "Understanding Thoughts Toolkit",
     "title": "Understanding Thoughts",
     "category": "emotional-literacy",
-    "description": "Help children notice and explore their thoughts through curious conversations and practical activities.",
+    "description": "“They didn’t ask me to join in. They must not like me.” When your child tells you what they think it meant, it’s tempting to jump in with “I’m sure that’s not what they meant.” Use the pictures and activities to explore what happened and what your child made of it, without telling them what to think.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4551552256/understanding-thoughts-printable",
     "tesUrl": null,
@@ -75,13 +80,12 @@ export const resources: Resource[] = [
   },
   {
     "id": "feelings",
-    "catalogue": {
-      "title": "Understanding Feelings Toolkit",
-      "description": "Your child is clearly upset, but when you ask how they feel, they say, “I don’t know.” The pictures and activities give you something to look at together, so your child can begin to put words to how they feel without having to explain it all at once."
-    },
+    "standardPrice": 5.99,
+    "contents": "1 learn page · 3 explore worksheets · 1 adult guide",
+    "catalogueTitle": "Understanding Feelings Toolkit",
     "title": "Understanding Feelings",
     "category": "emotional-literacy",
-    "description": "Build a shared language for noticing, understanding and talking about feelings.",
+    "description": "Your child is clearly upset, but when you ask how they feel, they say, “I don’t know.” The pictures and activities give you something to look at together, so your child can begin to put words to how they feel without having to explain it all at once.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4551572243/understanding-feelings-printable",
     "tesUrl": null,
@@ -91,6 +95,8 @@ export const resources: Resource[] = [
   },
   {
     "id": "body-clues",
+    "standardPrice": 5.99,
+    "contents": "1 learn page · 3 explore worksheets · 1 adult guide",
     "title": "Understanding Body Clues",
     "category": "emotional-literacy",
     "description": "If your child can notice a tight tummy or tense shoulders more easily than name a feeling, start there. Explore what they notice and what it might mean for them.",
@@ -105,6 +111,8 @@ export const resources: Resource[] = [
   },
   {
     "id": "safety-alarm",
+    "standardPrice": 6.49,
+    "contents": "2 learn pages · 2 explore worksheets · 1 adult guide · 1 co-regulation guide",
     "title": "Understanding My Safety Alarm",
     "category": "worry-anxiety",
     "description": "When a child suddenly freezes, gets upset or wants to leave, explore what their body might be telling them and what an adult could do to help them feel safer.",
@@ -117,6 +125,9 @@ export const resources: Resource[] = [
   },
   {
     "id": "worry-time",
+    "standardPrice": 3.49,
+    "previewUrl": "/resources/worry-time/",
+    "contents": "1 learn page · 1 explore worksheet · 2 adult guides",
     "title": "Worry Time",
     "category": "worry-anxiety",
     "description": "Does one worry lead straight to the next, especially at bedtime? Give your child a way to note a worry for now and agree when you’ll come back to it together.",
@@ -129,7 +140,10 @@ export const resources: Resource[] = [
   },
   {
     "id": "worry-and-avoidance",
-    "title": "Worry and Avoidance – Have a Go",
+    "standardPrice": 5.99,
+    "previewUrl": "/resources/have-a-go/",
+    "contents": "2 learn pages · 3 explore worksheets · 1 adult guide",
+    "title": "Have a Go – Worry and Avoidance",
     "category": "worry-anxiety",
     "description": "For when your child wants to join in, but the first step feels too big. Start with a worked example, then use My Smaller Steps to decide what they’d like to try and what support would help — like going in with you rather than on their own.",
     "free": false,
@@ -137,13 +151,15 @@ export const resources: Resource[] = [
     "tesUrl": null,
     "downloadUrl": null,
     "image": "/images/products/have-a-go-fan.webp",
-    "imageAlt": "Worry and Avoidance – Have a Go: preview of the cover and printable worksheets."
+    "imageAlt": "Have a Go – Worry and Avoidance: preview of the cover and printable worksheets."
   },
   {
     "id": "problem-solving",
+    "standardPrice": 6.49,
+    "contents": "1 learn page · 3 explore worksheets · 1 adult guide",
     "title": "The Problem Solving Toolkit",
     "category": "problem-solving",
-    "description": "When a friendship gets complicated or a plan falls through, help your child work out what the problem is, think of options and choose one to try.",
+    "description": "When your child says, “I don’t know what to do,” it’s tempting to jump in with an answer. This toolkit gives you a way to work it out together: what’s getting in the way, what might help, and which idea to try first. That could mean asking for help, changing the plan or making a task easier to get started on.",
     "free": false,
     "etsyUrl": "https://www.etsy.com/uk/listing/4583081926/problem-solving-toolkit-for-kids-o",
     "tesUrl": null,
@@ -161,5 +177,6 @@ export function resourceBackdrop(id: string) {
     '--backdrop': 'url(' + path + '.webp)',
     '--left-art': 'url(' + path + '-left.svg)',
     '--right-art': 'url(' + path + '-right.svg)',
+    '--mobile-art': 'url(' + path + '-mobile.svg)',
   };
 }

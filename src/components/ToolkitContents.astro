@@ -1,0 +1,23 @@
+---
+import type { Resource } from '../data/resources';
+interface Props { resource: Resource }
+const { resource } = Astro.props;
+---
+<div class="toolkit-contents">
+  <strong>What’s included</strong>
+  <div>{resource.contents}</div>
+</div>
+
+<style>
+  .toolkit-contents {
+    background: #eff7f5;
+    border: 1px solid #d0e7e3;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: .94rem;
+    line-height: 1.55;
+    color: var(--teal-ink);
+  }
+  strong { display: block; margin-bottom: 4px; font-family: var(--heading); }
+</style>

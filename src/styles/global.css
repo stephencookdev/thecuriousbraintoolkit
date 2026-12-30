@@ -105,9 +105,6 @@ ul,ol { padding-left: 1.3rem; }
 .bundle-copy { padding: 40px 52px; }
 .bundle-copy h3 { font-size: 2rem; }
 .bundle-copy > p:not(.eyebrow) { font-size: 1rem; color: var(--muted); }
-.bundle-details { list-style: none; padding: 0; margin: 24px 0; font-size: .9rem; }
-.bundle-details li { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
-.bundle-details svg { width: 19px; height: 19px; color: var(--teal-ink); }
 .school-enquiry { display: flex; margin-top: 16px; font-size: .9rem; }
 .featured-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; }
 .resource-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
@@ -116,7 +113,6 @@ ul,ol { padding-left: 1.3rem; }
 .resource-card-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
 .resource-card h3 { font-size: 1.4rem; }
 .resource-card-body > p:not(.resource-meta) { color: var(--muted); font-size: 1rem; }
-.resource-card-body > p.resource-contents { font-size: .9rem; font-weight: 600; }
 .resource-actions { margin-top: auto; padding-top: 8px; }
 .resource-actions .button { width: 100%; }
 .marketplace-note { color: var(--muted); text-align: center; font-size: .85rem; margin: 26px 0 0; }
@@ -449,4 +445,45 @@ ul,ol { padding-left: 1.3rem; }
 }
 @container (max-width: 420px) {
   .resource-image-link img, .bundle-art img { width: 72%; }
+}
+
+@media (max-width: 680px) {
+  .resource-image-link, .bundle-art, .standalone-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: auto;
+    padding: 12px 0 7%;
+    background-color: #edf4f1;
+    background-image: linear-gradient(#ffffffa6, #ffffffa6), var(--backdrop);
+    background-position: center;
+    background-size: 176% 100%;
+  }
+  .resource-image-link::after, .bundle-art::after, .standalone-art::after {
+    content: "";
+    position: absolute;
+    right: 2%;
+    bottom: 3%;
+    width: 13%;
+    aspect-ratio: 1;
+    transform: rotate(12deg);
+    opacity: .5;
+    background: var(--mobile-art) center / contain no-repeat;
+    pointer-events: none;
+  }
+  #resource-body-clues .resource-image-link::after {
+    width: 15%;
+    aspect-ratio: 140 / 220;
+    right: 0;
+    bottom: -2%;
+    transform: rotate(-9deg);
+  }
+  #resource-body-clues .resource-image-link { overflow: hidden; }
+  .resource-image-link img, .bundle-art img, .standalone-art img { width: 96%; z-index: 1; }
+  .resource-card-body > .toolkit-contents, .bundle-copy > .toolkit-contents { order: -1; }
+}
+
+@media (min-width: 681px) {
+  .resource-grid:not(.resource-grid-single) .toolkit-contents,
+  .featured-grid .toolkit-contents { order: -1; }
 }
