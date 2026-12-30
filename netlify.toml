@@ -17,8 +17,8 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Add real redirects here once the destination URLs are confirmed.
-# [[redirects]]
-#   from = "/old-page/"
-#   to = "/resources/"
-#   status = 301
+[[redirects]]
+  from = "/our-approach/"
+  to = "/about/"
+  status = 301
+  force = true

@@ -23,6 +23,15 @@ const comparisonIds = ['thoughts', 'feelings'];
       </div>
       <a class="button button-primary" href="#free-resources">See the {freeResources.length} free printables <Icon name="arrow" /></a>
     </section>
+    <section class="starting-point" aria-labelledby="starting-heading">
+      <h2 id="starting-heading">Which toolkit should I start with?</h2>
+      <ul>
+        <li>The same worry keeps coming back <a href="/resources/worry-time/"><Icon name="arrow" /> Worry Time</a></li>
+        <li>My child wants to join in, but the first step feels too hard <a href="/resources/have-a-go/"><Icon name="arrow" /> Have a Go</a></li>
+        <li>My child goes quiet, gets upset or suddenly needs to leave <a href="#resource-safety-alarm"><Icon name="arrow" /> Understanding My Safety Alarm</a></li>
+      </ul>
+      <p>If more than one sounds familiar, start with the moment you’d most like help with. You don’t need to work through them all.</p>
+    </section>
     <TopicNav anchors />
     <p class="catalogue-note">Explore the resources here, then visit the individual Etsy listing for purchase details and use permissions.</p>
     {categories.map((category, i) => {
@@ -91,7 +100,7 @@ const comparisonIds = ['thoughts', 'feelings'];
       </div>
     </section>
     <section class="catalogue-help" aria-labelledby="catalogue-help-heading">
-      <div><p class="eyebrow">A few practical details</p><h2 id="catalogue-help-heading">Before you choose</h2><p>Start with what feels relevant to the child, rather than working through everything at once.</p><a class="text-link" href="/our-approach/">Our approach <Icon name="arrow" /></a></div>
+      <div><p class="eyebrow">A few practical details</p><h2 id="catalogue-help-heading">Before you choose</h2><p>Start with what feels relevant to the child, rather than working through everything at once.</p></div>
       <div class="faq-list">
         <details><summary>How do I purchase a resource?</summary><p>Choose a resource to open its Etsy listing. Check the contents, format and use permissions there before purchasing. Payments and downloads for paid resources are handled by Etsy.</p></details>
         <details><summary>Can I use the resources in a school or team?</summary><p><a href="/contact/#school-enquiries">Ask me about licences for your setting.</a></p></details>
@@ -103,6 +112,17 @@ const comparisonIds = ['thoughts', 'feelings'];
 </BaseLayout>
 
 <style>
+  .starting-point { background: var(--cream); border-radius: 12px; padding: clamp(20px, 3vw, 32px); margin-bottom: 28px; }
+  .starting-point h2 { text-wrap: balance; font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: 12px; }
+  .starting-point ul { list-style: none; padding: 0; margin: 0 0 12px; }
+  .starting-point li { display: grid; grid-template-columns: minmax(0, 29rem) 1fr; align-items: center; gap: 12px; padding: 9px 0; }
+  .starting-point li + li { border-top: 1px solid var(--line); }
+  .starting-point a { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--teal-ink); }
+  .starting-point a :global(svg) { flex: none; width: 18px; }
+  .starting-point p { margin: 0; color: var(--muted); font-size: 1rem; }
+  @media (max-width: 900px) {
+    .starting-point li { grid-template-columns: 1fr; gap: 4px; }
+  }
   .toolkit-choice {
     grid-column: 1 / -1;
     display: grid;

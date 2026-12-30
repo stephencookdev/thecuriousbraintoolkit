@@ -18,8 +18,10 @@ const { resource, title = resource.title } = Astro.props;
     <ResourceMeta />
     <h3>{title}</h3>
     <p>{resource.description}</p>
-    <ToolkitContents resource={resource} />
-    {resource.id === 'safety-alarm' && <a class="text-link" href="/downloads/safety-alarm-support-cards.pdf" download>Download the free cards <Icon name="document" /></a>}
+    <div class="contents-group">
+      <ToolkitContents resource={resource} />
+      {resource.id === 'safety-alarm' && <a class="text-link" href="/downloads/safety-alarm-support-cards.pdf" download>Download the free Safety Alarm Support Cards <Icon name="document" /></a>}
+    </div>
     {resource.previewUrl && <a class="text-link" href={resource.previewUrl}>See what’s inside <Icon name="arrow" /></a>}
     <div class="resource-actions">
       <ToolkitPurchase resource={resource} />

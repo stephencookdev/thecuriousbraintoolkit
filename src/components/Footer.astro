@@ -6,7 +6,7 @@ import { navigation, policyPages, site } from '../data/site';
     <div class="footer-brand">
       <a class="brand-mark" href="/">
         <img src="/images/curious-brain-wordmark.webp" alt={site.name} width="600" height="212" loading="lazy" />
-        <sup aria-hidden="true">®</sup>
+        <sup aria-hidden="true">®️</sup>
       </a>
       <p>{site.tagline}</p>
       <p class="small">For children aged 8–11.<br />And the adults alongside them.</p>
@@ -25,9 +25,9 @@ import { navigation, policyPages, site } from '../data/site';
   </div>
   <div class="container footer-bottom">
     <div class="footer-legal">
-      <p>{site.name} is a registered trade mark of SARAH COOK PSYCHOLOGY LTD.</p>
+      <p><span class="brand-end">{site.name}</span> is a registered trade mark of SARAH COOK PSYCHOLOGY LTD.</p>
       <p>This website is operated by SARAH COOK PSYCHOLOGY LTD, company number 14931756. Registered office: 3 Swan Road, Seaton, England, EX12 2US.</p>
     </div>
-    <p>© {new Date().getFullYear()} {site.name}<br />Created by {site.creator.name}, {site.creator.role}</p>
+    <p>© {new Date().getFullYear()} <span class="brand-end">{site.name}</span><br />Created by {site.creator.name}, {site.creator.role}</p>
   </div>
 </footer>

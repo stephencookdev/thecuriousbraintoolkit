@@ -1,11 +1,32 @@
 ---
 import Icon from './Icon.astro';
-interface Props { mobile?: boolean }
-const { mobile = false } = Astro.props;
-const Heading = mobile ? 'h2' : 'h3';
 ---
-<div class="creator-copy">
-  <Heading>Hi, I’m Sarah.</Heading>
-  <p>I’m an HCPC-registered Clinical Psychologist and a parent. I made these resources to help children and the adults alongside them understand what feels hard and explore what might help.</p>
-  <a class="text-link" href="/about/">A little more about Sarah <Icon name="arrow" /></a>
-</div>
+<section class="creator-section" aria-labelledby="creator-heading">
+  <div class="container creator-grid">
+    <img src="/images/sarah-cook-profile.webp" alt="Dr Sarah Cook" width="146" height="146" loading="lazy" />
+    <div>
+      <h2 id="creator-heading">Hi, I’m Sarah.</h2>
+      <p>I’m an HCPC-registered Clinical Psychologist and a parent. I made these resources to help children and the adults alongside them understand what feels hard and explore what might help.</p>
+      <a class="text-link" href="/about/">A little more about Sarah <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .creator-section { background: var(--cream); border-block: 1px solid #efeddf; }
+  .creator-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    max-width: 890px;
+    gap: 40px;
+    padding-block: 40px;
+  }
+  img { border-radius: 50%; }
+  h2 { font-size: 1.8rem; margin-bottom: 10px; }
+  p { color: var(--muted); font-size: 1rem; margin-bottom: 12px; }
+  @media (max-width: 680px) {
+    .creator-grid { grid-template-columns: 1fr; gap: 16px; padding-block: 32px; }
+    img { width: 100px; }
+  }
+</style>

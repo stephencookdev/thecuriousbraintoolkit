@@ -20,7 +20,7 @@ npm run preview
 ## Structure
 
 - `src/pages/`: Home, Resources, three resource categories, a downloadable school-morning guide,
-  Our Approach, About, Contact, policy drafts and 404.
+  About, Contact, policy drafts and 404.
 - `src/layouts/BaseLayout.astro`: shared document metadata, header and footer.
 - `src/components/`: reusable navigation, framework and resource cards.
 - `src/data/resources.ts`: Etsy listings and category definitions.
@@ -37,7 +37,7 @@ require a production server.
 
 The catalogue groups resources by topic, using responsive product grids and a wider
 layout for the single problem-solving toolkit. Category pages include conversation
-guidance; About, Our Approach, Contact, policy pages and the 404 share the same calm
+guidance; About, Contact, policy pages and the 404 share the same calm
 visual system. School enquiry links lead to a checklist and an email link on Contact.
 The hero has five separate paper assets, a staggered
 CSS entrance and a small scroll-driven fan effect. Scroll animation progressively
