@@ -1,8 +1,9 @@
 # Production artwork
 
-Brand wordmark and mascot: supplied in `Website Logo files.eml`. Original files
-are retained in ignored `assets/brand/`. The website versions remove empty canvas
-and convert to WebP; the artwork is not redrawn or generated.
+The header and footer use `curious-brain-wordmark.svg`, a vector redraw of the client’s
+`Curious-Brain-Toolkit-Logo-Mark-After-Toolkit.webp`. It preserves the three-line lettering
+and colours, trims the transparent canvas and enlarges the ® after Toolkit for small screens.
+The mascot was supplied in `Website Logo files.eml` and is retained in `assets/brand/`.
 
 Product artwork: genuine listing images observed in the [Curious Brain Etsy shop](https://www.etsy.com/uk/shop/CuriousBrainToolkit)
 on 12 October 2026. Original screenshots are retained locally under ignored `output/imagegen/references/original-listings/`. Problem Solving uses a masked crop from its listing preview; the Thoughts and Feelings previews are reconstructed as described below.

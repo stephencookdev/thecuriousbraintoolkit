@@ -42,10 +42,9 @@ ul,ol { padding-left: 1.3rem; }
 .skip-link:focus { top: 1rem; }
 .site-header { background: var(--white); border-bottom: 1px solid #edf0ef; }
 .header-inner { display: flex; align-items: center; gap: 32px; min-height: 112px; }
-.brand { flex-shrink: 0; }
-.brand-mark { display: inline-flex; align-items: flex-start; gap: 0; color: var(--navy); text-decoration: none; }
-.brand-mark sup { font: 800 .75rem/1 var(--heading); }
-.brand img { width: 182px; }
+.brand-mark { display: block; }
+.brand-mark img { width: 100%; }
+.brand { flex-shrink: 0; width: 182px; }
 .desktop-nav { position: relative; margin-left: auto; }
 .desktop-nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 24px; }
 .desktop-nav a { display: block; text-decoration: none; font: 700 .85rem/1.4 var(--heading); color: var(--navy); white-space: nowrap; padding-block: 12px; }
@@ -113,8 +112,7 @@ ul,ol { padding-left: 1.3rem; }
 .closing-section p { color: var(--muted); margin-bottom: 25px; }
 .site-footer { background: #f4f6f5; border-top: 1px solid var(--line); }
 .footer-top { display: grid; grid-template-columns: 1.25fr .8fr 1fr 1fr; gap: 48px; padding-block: 55px; }
-.footer-brand .brand-mark { margin-bottom: 25px; }
-.footer-brand img { width: 165px; }
+.footer-brand .brand-mark { width: 165px; margin-bottom: 25px; }
 .footer-brand p { max-width: 240px; }
 .footer-top p,.footer-top a { font-size: .85rem; }
 .footer-top p { color: var(--muted); }
@@ -138,7 +136,7 @@ ul,ol { padding-left: 1.3rem; }
   .container { width: calc(100% - 64px); }
   .header-inner { gap: 22px; }
   .desktop-nav ul { gap: 17px; }
-  .brand img { width: 160px; }
+  .brand { width: 160px; }
   .hero-grid { gap: 40px; }
   .hero { padding-block: 54px; }
   .hero-intro { font-size: 1.3rem; }
@@ -180,7 +178,7 @@ ul,ol { padding-left: 1.3rem; }
   .container { width: calc(100% - 40px); }
   .section { padding-block: 55px; }
   .header-inner { min-height: 82px; }
-  .brand img { width: 148px; }
+  .brand { width: 148px; }
   .mobile-menu nav { top: 82px; padding-inline: 20px; }
   .hero { padding: 38px 0 40px; }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
